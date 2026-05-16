@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#06111f">
+    <meta name="description" content="Launch Pad is an installable Android PWA drum pad with Bluetooth-aware output controls.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <title>Launch Pad</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <section class="brand" aria-label="App identity">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Launch Pad</h1>
+            <p id="audioStatus">Tap any pad to arm audio</p>
+          </div>
+        </section>
+
+        <section class="meters" aria-label="Signal meters">
+          <span class="meter is-hot"></span>
+          <span class="meter is-warm"></span>
+          <span class="meter is-cool"></span>
+          <span class="meter is-blue"></span>
+        </section>
+      </header>
+
+      <section class="control-strip" aria-label="Transport and performance controls">
+        <button class="control-button" id="playToggle" type="button" aria-pressed="false">
+          <span class="icon-play" aria-hidden="true"></span>
+          <span>Loop</span>
+        </button>
+        <button class="control-button" id="recordToggle" type="button" aria-pressed="false">
+          <span class="icon-record" aria-hidden="true"></span>
+          <span>Rec</span>
+        </button>
+        <button class="control-button" id="clearLoop" type="button">
+          <span class="icon-clear" aria-hidden="true"></span>
+          <span>Clear</span>
+        </button>
+        <button class="control-button" id="btToggle" type="button">
+          <span class="icon-bt" aria-hidden="true">BT</span>
+          <span>Bluetooth</span>
+        </button>
+        <button class="control-button install-button" id="installButton" type="button" hidden>
+          <span class="icon-install" aria-hidden="true"></span>
+          <span>Install</span>
+        </button>
+
+        <label class="tempo" for="tempo">
+          <span>BPM</span>
+          <input id="tempo" name="tempo" type="range" min="70" max="180" value="124">
+          <output id="tempoValue" for="tempo">124</output>
+        </label>
+      </section>
+
+      <section class="performance">
+        <aside class="bank-panel" aria-label="Sound bank">
+          <button class="bank-button is-active" type="button" data-bank="drums">Drums</button>
+          <button class="bank-button" type="button" data-bank="club">Club</button>
+          <button class="bank-button" type="button" data-bank="bass">Bass</button>
+          <button class="bank-button" type="button" data-bank="fx">FX</button>
+        </aside>
+
+        <section class="pad-stage" aria-label="Drum pad performance area">
+          <div class="beat-lane" id="beatLane" aria-label="Loop position">
+            <span class="is-current"></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="pad-grid" id="padGrid" aria-label="64 velocity drum pads"></div>
+        </section>
+      </section>
+
+      <footer class="status-row" aria-label="System status">
+        <span id="loopStatus">Loop empty</span>
+        <span id="btStatus">Bluetooth audio: Android output</span>
+        <span class="credit">Credit: Danny Liu</span>
+      </footer>
+    </main>
+
+    <script src="app.js?v=4" type="module"></script>
+  </body>
+</html>

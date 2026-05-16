@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#03070d"/>
+  <circle cx="256" cy="246" r="190" fill="#06111f"/>
+  <circle cx="256" cy="246" r="178" fill="none" stroke="#37e6ff" stroke-width="10" opacity=".72"/>
+  <g filter="url(#glow)">
+    <rect x="138" y="128" width="76" height="76" rx="18" fill="#ff2d55"/>
+    <rect x="218" y="128" width="76" height="76" rx="18" fill="#ff8a1f"/>
+    <rect x="298" y="128" width="76" height="76" rx="18" fill="#f7f148"/>
+    <rect x="138" y="208" width="76" height="76" rx="18" fill="#35ff79"/>
+    <rect x="218" y="208" width="76" height="76" rx="18" fill="#18ffd4"/>
+    <rect x="298" y="208" width="76" height="76" rx="18" fill="#37e6ff"/>
+    <rect x="138" y="288" width="76" height="76" rx="18" fill="#1284ff"/>
+    <rect x="218" y="288" width="76" height="76" rx="18" fill="#a755ff"/>
+    <rect x="298" y="288" width="76" height="76" rx="18" fill="#ff4fd8"/>
+  </g>
+  <rect x="205" y="402" width="102" height="14" rx="7" fill="#37e6ff"/>
+  <defs>
+    <filter id="glow" x="72" y="62" width="368" height="368" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.215 0 0 0 0 0.902 0 0 0 0 1 0 0 0 .72 0"/>
+      <feBlend in="SourceGraphic"/>
+    </filter>
+  </defs>
+</svg>
